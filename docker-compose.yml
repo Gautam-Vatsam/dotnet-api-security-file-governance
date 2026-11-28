@@ -1,0 +1,14 @@
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: security-governance-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      MSSQL_SA_PASSWORD: "ChangeThis_Local_Only_123!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - security-governance-data:/var/opt/mssql
+volumes:
+  security-governance-data:

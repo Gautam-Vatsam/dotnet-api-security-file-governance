@@ -1,0 +1,26 @@
+name: Build API Security and File Governance
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Restore .NET
+        run: dotnet restore SecurityGovernance.sln
+      - name: Build .NET
+        run: dotnet build SecurityGovernance.sln --configuration Release --no-restore
+      - name: Build React
+        working-directory: frontend
+        run: npm install && npm run build
